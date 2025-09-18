@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyPortfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: rgb(0, 0, 38);
+      color: white;
+      font-family: "Poppins", sans-serif;
+      line-height: 1.6;
+      padding-top: 100px;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 70px;
+      padding: 0 10px;
+      background: rgba(47, 47, 88, 0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0;
+    }
+
+    nav ul li {
+      list-style: none;
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    nav ul li a:hover {
+      color: rgb(110, 110, 144);
+    }
+
+    .left {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    /* Hero Section */
+    .firstsection {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin: 100px 0px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .firstsection>div {
+      width: 30%;
+      min-width: 280px;
+    }
+
+    .leftsection {
+      font-size: 30px;
+    }
+
+    .rightsection img {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .purple {
+      color: rgb(142, 75, 204);
+    }
+
+    #element {
+      color: rgb(142, 75, 204);
+      font-weight: bold;
+    }
+
+    .typed-cursor {
+      color: rgb(142, 75, 204);
+      font-size: 30px;
+    }
+
+    main hr {
+  border: 0;
+  height: 3px;
+  width: 60%;              
+  margin: 40px auto;        
+  border-radius: 5px;
+  background: linear-gradient(90deg, #8e4bcc, #aa44ed, #8e4bcc);
+  background-size: 200% 100%;
+  animation: glowLine 3s linear infinite;
+  box-shadow: 0px 0px 12px rgba(170, 68, 237, 0.6);
+}
+
+@keyframes glowLine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+    /* Scroll Down Arrow */
+    .scroll-down {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      cursor: pointer;
+    }
+
+    .scroll-down span {
+      display: block;
+      width: 10px;
+      height: 10px;
+      border-left: 3px solid white;
+      border-bottom: 3px solid white;
+      transform: rotate(-45deg);
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0% {
+        transform: rotate(-45deg) translateY(0);
+        opacity: 1;
+      }
+
+      50% {
+        transform: rotate(-45deg) translateY(10px);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: rotate(-45deg) translateY(20px);
+        opacity: 0;
+      }
+    }
+
+    /* Skills Section */
+    .secondSection {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .skill-box {
+      background-color: #492d6b;
+      border: 1px solid #aa44ed;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: 0.3s ease;
+    }
+
+    .skill-box img {
+      width: 70px;
+      margin-bottom: 10px;
+    }
+
+    .skill-box p {
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .skill-box:hover {
+      border-color: rgb(149, 94, 200);
+      transform: translateY(-5px);
+      box-shadow: 0px 0px 15px rgba(255, 165, 0, 0.5);
+    }
+
+    @media (max-width: 900px) {
+      .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .skills-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* About Me Section */
+    .about-section {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .about-section h2 {
+      color: #ffffff;
+      font-size: 36px;
+      margin-bottom: 40px;
+    }
+
+    .about-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .about-card {
+      background: #492d6b;
+      border: 1px solid blueviolet;
+      border-radius: 12px;
+      padding: 30px 20px;
+      width: 280px;
+      text-align: left;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0px 6px 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .about-card i {
+      font-size: 40px;
+      color: rgb(0, 0, 38);
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .about-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .about-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #ddd;
+    }
+
+    @media (max-width: 900px) {
+      .about-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    /* Project Section */
+.project-section {
+  padding: 60px 20px;
+  background:rgb(0, 0, 38); /* same black theme */
+  text-align: center;
+}
+
+.project-section h2 {
+  color: #ffffff; /* yellow heading */
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+}
+
+.project-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.project-card {
+  background-color: #492d6b;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 25px;
+  width: 280px;
+  text-align: left;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 8px 20px rgba(241, 196, 15, 0.2);
+}
+
+.project-card i {
+  font-size: 40px;
+  color:rgb(0, 0, 38);
+  margin-bottom: 15px;
+}
+
+.project-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  color: #bbb;
+  line-height: 1.5;
+}
+/* Contact Section */
+.contact-section {
+  
+  background:rgb(0, 0, 38);
+  text-align: center;
+}
+
+.contact-section h2 {
+  color: #ffffff;
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+.contact-container {
+  max-width: 600px;
+  margin: auto;
+  color: #ddd;
+  font-size: 1rem;
+}
+
+.contact-container p {
+  margin: 10px 0;
+  font-size: 1.1rem;
+}
+
+.contact-container i {
+  color: #aa44ed;
+  margin-right: 10px;
+}
+  </style>
+
+  <!-- FontAwesome Icons -->
+  <script src="https://kit.fontawesome.com/4b8a8f5a9c.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <div class="left">Gaurav's Portfolio</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skill">Skill</a></li>
+        <li><a href="#projects">Project</a></li>
+        <li><a href="#contact">Contact Me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="firstsection" id="home">
+     <div class="leftsection">
+  Hi!, My name is <span class="purple">Gaurav Raj</span>
+  <div>And I am a passionate</div>
+  <span id="element"></span>
+
+  <!-- Buttons container -->
+  <div style="margin-top:20px; display:flex; gap:12px; justify-content:center;">
+    <button 
+      style="padding:10px 20px; border:2px solid rgb(142, 75, 204); background:transparent; color:rgb(142, 75, 204); border-radius:5px; cursor:pointer;" 
+      onclick="window.open('resume-.pdf', '_blank')">
+      Resume
+    </button>
+
+    <button 
+  style="padding:10px 20px; border:2px solid rgb(142, 75, 204); background:transparent; color:rgb(142, 75, 204); border-radius:5px; cursor:pointer;" 
+  onclick="window.open('https://www.linkedin.com/in/gaurav-raj-038828283', '_blank')">
+  LinkedIn
+</button>
+
+  </div>
+</div>
+
+      <div class="rightsection">
+        <img src="3426526.png" alt="">
+      </div>
+      <a href="#skill" class="scroll-down">
+        <span></span>
+      </a>
+    </section>
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <hr>
+      <h2>About Me</h2>
+      <div class="about-container">
+        <div class="about-card">
+          <i class="fas fa-code"></i>
+          <h3>Web Developer</h3>
+          <p>Passionate about creating beautiful and functional web applications</p>
+        </div>
+
+        <div class="about-card">
+          <i class="fas fa-graduation-cap"></i>
+          <h3>Student</h3>
+          <p>B.tech 3rd year Student having all the knowledge of subjects </p>
+        </div>
+
+        <div class="about-card">
+          <i class="fas fa-brain"></i>
+          <h3>Quick Learner</h3>
+          <p>Always eager to learn new technologies and improve my skills</p>
+        </div>
+      </div>
+    </section>
+  
+
+  <!-- Skills Section -->
+  <section class="secondSection" id="skill">
+    <hr>
+    <h1>My Skills</h1>
+    <div class="skills-container">
+      <div class="skill-box">
+        <img src="Brand=html5, Style=Dark.svg" alt="HTML Logo">
+        <p>HTML</p>
+      </div>
+      <div class="skill-box">
+        <img src="Brand=css, Style=Dark.svg" alt="CSS Logo">
+        <p>CSS</p>
+      </div>
+      <div class="skill-box">
+        <img src="Brand=js, Style=Dark.svg" alt="JS Logo">
+        <p>JavaScript</p>
+      </div>
+      <div class="skill-box">
+        <img src="Brand=reactjs, Style=Dark.svg" alt="React Logo">
+        <p>React</p>
+      </div>
+      <div class="skill-box">
+        <img src="Brand=nodejs, Style=Dark.svg" alt="NodeJs Logo">
+        <p>NodeJs</p>
+      </div>
+      <div class="skill-box">
+        <img src="Brand=java, Style=Dark.png" alt="Java Logo">
+        <p>Java</p>
+      </div>
+      <div class="skill-box">
+        <img src="Brand=c, Style=Dark.png" alt="C# Logo">
+        <p>C#</p>
+      </div>
+    </div>
+  </section>
+  <section class="project-section" id="projects">
+  <hr>
+  <h2>My Projects</h2>
+  <div class="project-container">
+    <div class="project-card">
+      <i class="fas fa-globe"></i>
+      <h3>Portfolio Website</h3>
+      <p>A personal portfolio website to showcase my skills, projects, and achievements. Built with HTML, CSS, and JavaScript.</p>
+    </div>
+
+    <div class="project-card">
+      <i class="fas fa-seedling"></i>
+      <h3>Soil Detection App</h3>
+      <p>An AI-powered web app to analyze soil quality and recommend the best crops. Built with Python, Flask, and ML models.</p>
+    </div>
+
+    <div class="project-card">
+      <i class="fas fa-robot"></i>
+      <h3>Chatbot</h3>
+      <p>A chatbot built using JavaScript and Node.js that can answer common questions and provide user support.</p>
+    </div>
+  </div>
+</section>
+<section class="contact-section" id="contact">
+  <hr>
+  <h2>Connect With Me</h2>
+  <section class="contact-section" id="contact">
+  <div class="contact-container">
+    <p><i class="fas fa-envelope"></i> gauravcoder2024@gmail.com</p>
+    <p><i class="fas fa-phone"></i> +91 7004376401</p>
+    <p><i class="fas fa-map-marker-alt"></i> Bihar, India</p>
+  </div>
+</section>
+
+</main>
+
+
+  <!-- Typed.js -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script>
+    var typed = new Typed('#element', {
+      strings: ['Web Developer', 'Video Editor', '3rd year Student'],
+      typeSpeed: 50,
+    });
+  </script>
+</body>
